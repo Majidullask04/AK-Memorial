@@ -1,221 +1,331 @@
-import { useState } from 'react';
-import { Facebook, Mail, MapPin, PhoneCall } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Facebook, Mail, MessageCircle, Phone } from 'lucide-react';
 import { siteData } from '../content/siteData';
+import { consultationTypes, useBooking } from '../context/booking-context';
+import { whatsappUrl } from '../lib/clinic';
 
-const ContactForm = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    location: siteData.locations[0].address,
-    message: '',
-  });
-  const [isSubmitted, setIsSubmitted] = useState(false);
+type Errors = { name?: string; phone?: string };
 
-  const handleSubmit = (event: React.FormEvent) => {
+function normalisePhone(value: string): string {
+  return value.replace(/[^\d]/g, '');
+}
+
+function validate(name: string, phone: string): Errors {
+  const errors: Errors = {};
+
+  if (name.trim().length < 2) {
+    errors.name = 'Please enter the patient name.';
+  }
+
+  let digits = normalisePhone(phone);
+  if (digits.length === 12 && digits.startsWith('91')) {
+    digits = digits.slice(2);
+  } else if (digits.length === 11 && digits.startsWith('0')) {
+    digits = digits.slice(1);
+  }
+
+  if (!/^[6-9]\d{9}$/.test(digits)) {
+    errors.phone = 'Enter a 10-digit Indian mobile number.';
+  }
+
+  return errors;
+}
+
+export default function ContactForm() {
+  const { chamber, setChamber, consultationType, setConsultationType, focusRequest } = useBooking();
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [message, setMessage] = useState('');
+  const [errors, setErrors] = useState<Errors>({});
+  const [preparedLink, setPreparedLink] = useState<string | null>(null);
+  const selectRef = useRef<HTMLSelectElement | null>(null);
+
+  useEffect(() => {
+    if (focusRequest === 0) return;
+    selectRef.current?.focus({ preventScroll: true });
+  }, [focusRequest]);
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const nextErrors = validate(name, phone);
+    setErrors(nextErrors);
 
-    const whatsappMessage = [
-      `Hello Dr. MD Akhtaruzzaman, I want to book a consultation.`,
-      `Name: ${formData.name}`,
-      `Phone: ${formData.phone}`,
-      `Preferred chamber: ${formData.location}`,
-      formData.message ? `Message: ${formData.message}` : '',
+    if (Object.keys(nextErrors).length > 0) {
+      const firstField = nextErrors.name ? 'patient-name' : 'patient-phone';
+      document.getElementById(firstField)?.focus();
+      return;
+    }
+
+    const body = [
+      'Hello Dr. MD Akhtaruzzaman, I would like to book a consultation.',
+      `Name: ${name.trim()}`,
+      `Phone: ${phone.trim()}`,
+      `Chamber: ${chamber}`,
+      `Visit type: ${consultationType}`,
+      message.trim() ? `Note: ${message.trim()}` : '',
     ]
       .filter(Boolean)
       .join('\n');
 
-    const url = `https://wa.me/${siteData.contact.primaryPhoneDigits}?text=${encodeURIComponent(
-      whatsappMessage
-    )}`;
-
-    window.open(url, '_blank', 'noopener,noreferrer');
-    setIsSubmitted(true);
-    setFormData({
-      name: '',
-      phone: '',
-      location: siteData.locations[0].address,
-      message: '',
-    });
-
-    window.setTimeout(() => setIsSubmitted(false), 3500);
+    const link = whatsappUrl(body);
+    setPreparedLink(link);
+    window.open(link, '_blank', 'noopener,noreferrer');
   };
 
-  const handleChange = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
-  ) => {
-    setFormData((current) => ({
-      ...current,
-      [event.target.name]: event.target.value,
-    }));
+  const resetForm = () => {
+    setPreparedLink(null);
+    setMessage('');
   };
-
-  const contactCards = [
-    {
-      title: 'Primary phone',
-      value: siteData.contact.primaryPhone,
-      href: `tel:${siteData.contact.primaryPhoneDigits}`,
-      icon: PhoneCall,
-    },
-    {
-      title: 'Secondary phone',
-      value: siteData.contact.secondaryPhone,
-      href: `tel:${siteData.contact.secondaryPhoneDigits}`,
-      icon: PhoneCall,
-    },
-    {
-      title: 'Email',
-      value: siteData.contact.email,
-      href: `mailto:${siteData.contact.email}`,
-      icon: Mail,
-    },
-    {
-      title: 'Facebook',
-      value: 'Open clinic profile',
-      href: siteData.contact.facebook,
-      icon: Facebook,
-    },
-  ];
 
   return (
-    <section id="contact" className="relative px-4 pb-20 pt-20 sm:px-6 lg:px-8 lg:pb-28 lg:pt-28">
-      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
+    <section id="contact" className="bg-canvas py-20 lg:py-24">
+      <div className="shell grid gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
         <div>
-          <p className="section-kicker text-white/60">Booking & Contact</p>
-          <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-tight text-white sm:text-5xl lg:text-6xl">
-            Turn interest into a <span className="gradient-text">real booking</span> in one step.
+          <p className="meta">Appointments</p>
+          <h2 className="mt-3 max-w-md text-[32px] font-semibold leading-[1.1] sm:text-[40px]">
+            Book a consultation
           </h2>
-          <p className="mt-6 max-w-2xl text-base leading-8 text-white/68">
-            The booking area now works like a better patient funnel. Instead of a dead-end form, it
-            opens a ready-to-send WhatsApp request with the patient’s details and preferred chamber.
+          <p className="mt-4 max-w-md text-[16px] leading-relaxed text-ink-muted">
+            Fill in the details below and the form prepares a WhatsApp message to the clinic. You can also
+            call either clinic line directly.
           </p>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {contactCards.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <a
-                  key={item.title}
-                  href={item.href}
-                  target={item.href.startsWith('http') ? '_blank' : undefined}
-                  rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="surface-panel rounded-[28px] p-5 transition-transform hover:-translate-y-1"
-                >
-                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/8 text-[#7dd7ff]">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <p className="text-xs uppercase tracking-[0.24em] text-white/42">{item.title}</p>
-                  <p className="mt-3 text-base font-semibold text-white">{item.value}</p>
-                </a>
-              );
-            })}
+          <div className="mt-8 divide-y divide-hairline border-y border-hairline">
+            <a
+              href={`tel:${siteData.contact.primaryPhoneDigits}`}
+              className="group flex items-center justify-between gap-4 py-4"
+            >
+              <span className="flex items-center gap-3">
+                <Phone className="h-[18px] w-[18px] text-accent" strokeWidth={1.6} aria-hidden="true" />
+                <span className="text-[15px] font-medium text-ink">Primary line</span>
+              </span>
+              <span className="nums text-[15px] font-semibold text-ink transition-colors duration-150 group-hover:text-accent">
+                {siteData.contact.primaryPhone}
+              </span>
+            </a>
+            <a
+              href={`tel:${siteData.contact.secondaryPhoneDigits}`}
+              className="group flex items-center justify-between gap-4 py-4"
+            >
+              <span className="flex items-center gap-3">
+                <Phone className="h-[18px] w-[18px] text-accent" strokeWidth={1.6} aria-hidden="true" />
+                <span className="text-[15px] font-medium text-ink">Second line</span>
+              </span>
+              <span className="nums text-[15px] font-semibold text-ink transition-colors duration-150 group-hover:text-accent">
+                {siteData.contact.secondaryPhone}
+              </span>
+            </a>
+            <a
+              href={`mailto:${siteData.contact.email}`}
+              className="group flex items-center justify-between gap-4 py-4"
+            >
+              <span className="flex items-center gap-3">
+                <Mail className="h-[18px] w-[18px] text-accent" strokeWidth={1.6} aria-hidden="true" />
+                <span className="text-[15px] font-medium text-ink">Email</span>
+              </span>
+              <span className="text-[15px] font-semibold text-ink transition-colors duration-150 group-hover:text-accent">
+                {siteData.contact.email}
+              </span>
+            </a>
+            <a
+              href={siteData.contact.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between gap-4 py-4"
+            >
+              <span className="flex items-center gap-3">
+                <Facebook className="h-[18px] w-[18px] text-accent" strokeWidth={1.6} aria-hidden="true" />
+                <span className="text-[15px] font-medium text-ink">Facebook</span>
+              </span>
+              <span className="text-[15px] font-semibold text-ink transition-colors duration-150 group-hover:text-accent">
+                Clinic page
+              </span>
+            </a>
           </div>
 
-          <div className="mt-8 surface-panel rounded-[32px] p-6">
-            <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/8 text-[#ffd67b]">
-              <MapPin className="h-5 w-5" />
-            </div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-white/42">
-              Available locations
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              {siteData.locations.map((location) => (
-                <a
-                  key={location.title}
-                  href={location.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-white/12 bg-white/6 px-4 py-2 text-sm font-semibold text-white/84 transition-colors hover:bg-white/10"
-                >
-                  {location.address}
-                </a>
+          <div className="mt-8">
+            <p className="meta">Chamber locations</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {siteData.chambers.map((item) => (
+                <li key={item.title}>
+                  <a
+                    href={item.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[40px] items-center rounded-md border border-hairline-strong px-3.5 text-[13.5px] font-medium text-ink-muted transition-colors duration-150 hover:border-ink-muted hover:text-ink"
+                  >
+                    {item.address}
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
 
-        <div className="surface-panel rounded-[36px] p-6 lg:p-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/44">
-            WhatsApp booking form
-          </p>
-          <h3 className="mt-4 font-serif text-4xl text-white">Send your request now</h3>
-
-          {isSubmitted ? (
-            <div className="mt-8 rounded-[28px] border border-[#65f7c3]/30 bg-[#65f7c3]/10 p-6">
-              <p className="text-lg font-semibold text-white">Booking message prepared.</p>
-              <p className="mt-2 text-sm leading-7 text-white/70">
-                A WhatsApp chat window should be open now so the patient can confirm their consultation
-                directly with the clinic.
+        <div className="card p-6 sm:p-8">
+          {preparedLink ? (
+            <div role="status" aria-live="polite">
+              <span className="flex h-11 w-11 items-center justify-center rounded-md bg-accent-tint text-accent">
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 text-[24px] font-semibold leading-tight text-ink">Your request is ready</h3>
+              <p className="mt-2.5 text-[15px] leading-relaxed text-ink-muted">
+                WhatsApp should have opened in a new tab with your details filled in. Press send there to
+                reach the clinic. If the tab was blocked, use the button below.
               </p>
+              <div className="mt-6 flex flex-col gap-2">
+                <a
+                  href={preparedLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                >
+                  <MessageCircle className="h-[18px] w-[18px]" aria-hidden="true" />
+                  Open WhatsApp Manually
+                </a>
+                <a href={`tel:${siteData.contact.primaryPhoneDigits}`} className="btn btn-secondary nums">
+                  <Phone className="h-[18px] w-[18px] text-accent" aria-hidden="true" />
+                  Call {siteData.contact.primaryPhone}
+                </a>
+                <a href={`tel:${siteData.contact.secondaryPhoneDigits}`} className="btn btn-secondary nums">
+                  <Phone className="h-[18px] w-[18px] text-accent" aria-hidden="true" />
+                  Call {siteData.contact.secondaryPhone}
+                </a>
+              </div>
+              <button
+                type="button"
+                onClick={resetForm}
+                className="mt-4 inline-flex min-h-[44px] items-center text-[14px] font-semibold text-accent underline decoration-hairline-strong underline-offset-4 transition-colors duration-150 hover:text-accent-hover"
+              >
+                Prepare another request
+              </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-white/70">Patient name</label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full rounded-[22px] border border-white/10 bg-white/6 px-4 py-3.5 text-white outline-none transition-colors placeholder:text-white/28 focus:border-[#7dd7ff]/50"
-                  placeholder="Enter full name"
-                />
+            <form onSubmit={handleSubmit} noValidate>
+              <h3 className="text-[22px] font-semibold leading-tight text-ink">Patient details</h3>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-ink-muted">
+                All fields except the note are needed to prepare the message.
+              </p>
+
+              <div className="mt-6 space-y-5">
+                <div>
+                  <label htmlFor="patient-name" className="mb-1.5 block text-[13.5px] font-semibold text-ink">
+                    Patient name
+                  </label>
+                  <input
+                    id="patient-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'patient-name-error' : undefined}
+                    className={`field ${errors.name ? 'field-invalid' : ''}`}
+                    placeholder="Full name"
+                  />
+                  {errors.name && (
+                    <p id="patient-name-error" className="mt-1.5 text-[13px] font-medium text-danger">
+                      {errors.name}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="patient-phone" className="mb-1.5 block text-[13.5px] font-semibold text-ink">
+                    Mobile number
+                  </label>
+                  <input
+                    id="patient-phone"
+                    name="phone"
+                    type="tel"
+                    inputMode="numeric"
+                    autoComplete="tel"
+                    value={phone}
+                    onChange={(event) => setPhone(event.target.value)}
+                    aria-invalid={Boolean(errors.phone)}
+                    aria-describedby={errors.phone ? 'patient-phone-error' : undefined}
+                    className={`field nums ${errors.phone ? 'field-invalid' : ''}`}
+                    placeholder="10-digit mobile number"
+                  />
+                  {errors.phone && (
+                    <p id="patient-phone-error" className="mt-1.5 text-[13px] font-medium text-danger">
+                      {errors.phone}
+                    </p>
+                  )}
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="chamber" className="mb-1.5 block text-[13.5px] font-semibold text-ink">
+                      Chamber
+                    </label>
+                    <select
+                      id="chamber"
+                      name="chamber"
+                      ref={selectRef}
+                      value={chamber}
+                      onChange={(event) => setChamber(event.target.value)}
+                      className="field"
+                    >
+                      {siteData.chambers.map((item) => (
+                        <option key={item.title} value={item.address}>
+                          {item.address}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="visit-type" className="mb-1.5 block text-[13.5px] font-semibold text-ink">
+                      Visit type
+                    </label>
+                    <select
+                      id="visit-type"
+                      name="visitType"
+                      value={consultationType}
+                      onChange={(event) =>
+                        setConsultationType(event.target.value as (typeof consultationTypes)[number])
+                      }
+                      className="field"
+                    >
+                      {consultationTypes.map((type) => (
+                        <option key={type} value={type}>
+                          {type}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="patient-note" className="mb-1.5 block text-[13.5px] font-semibold text-ink">
+                    Note for the doctor <span className="font-normal text-ink-muted">(optional)</span>
+                  </label>
+                  <textarea
+                    id="patient-note"
+                    name="note"
+                    rows={4}
+                    value={message}
+                    onChange={(event) => setMessage(event.target.value)}
+                    className="field resize-y"
+                    placeholder="Main complaint, how long it has been present, or a preferred visiting day."
+                  />
+                </div>
               </div>
 
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-white/70">Phone number</label>
-                <input
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  required
-                  className="w-full rounded-[22px] border border-white/10 bg-white/6 px-4 py-3.5 text-white outline-none transition-colors placeholder:text-white/28 focus:border-[#7dd7ff]/50"
-                  placeholder="+91"
-                />
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-white/70">Preferred chamber</label>
-                <select
-                  name="location"
-                  value={formData.location}
-                  onChange={handleChange}
-                  className="w-full rounded-[22px] border border-white/10 bg-white/6 px-4 py-3.5 text-white outline-none focus:border-[#7dd7ff]/50"
-                >
-                  {siteData.locations.map((location) => (
-                    <option key={location.title} value={location.address} className="bg-[#08111d]">
-                      {location.address}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-white/70">Patient message</label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows={5}
-                  className="w-full rounded-[22px] border border-white/10 bg-white/6 px-4 py-3.5 text-white outline-none transition-colors placeholder:text-white/28 focus:border-[#7dd7ff]/50"
-                  placeholder="Describe the patient concern or preferred consultation time."
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full rounded-full bg-gradient-to-r from-[#7dd7ff] via-[#a69cff] to-[#65f7c3] px-6 py-4 text-sm font-semibold uppercase tracking-[0.18em] text-[#06101b] shadow-[0_20px_48px_rgba(125,215,255,0.22)] transition-transform hover:-translate-y-1"
-              >
-                Send Booking Request
+              <button type="submit" className="btn btn-primary mt-6 w-full">
+                <MessageCircle className="h-[18px] w-[18px]" aria-hidden="true" />
+                Prepare WhatsApp request
               </button>
+
+              <p className="mt-3 text-center text-[12.5px] leading-relaxed text-ink-muted">
+                Nothing is stored on this website. The message opens in your own WhatsApp.
+              </p>
             </form>
           )}
         </div>
       </div>
     </section>
   );
-};
-
-export default ContactForm;
+}

@@ -7,7 +7,7 @@ from flask import Flask, abort, send_from_directory
 
 
 BASE_DIR = Path(__file__).resolve().parent
-DIST_DIR = BASE_DIR / "app" / "dist"
+DIST_DIR = BASE_DIR / "dist"
 
 
 def create_app() -> Flask:
@@ -24,8 +24,8 @@ def create_app() -> Flask:
             abort(
                 500,
                 description=(
-                    "Frontend build not found. Run `npm install` and `npm run build` "
-                    "inside the `app` directory first."
+                    "Frontend build not found. Run `npm install` then `npm run build` "
+                    "in the repository root first."
                 ),
             )
 
@@ -33,7 +33,7 @@ def create_app() -> Flask:
         if path and requested_path.is_file():
             return send_from_directory(DIST_DIR, path)
 
-        # Missing asset requests should still fail loudly instead of returning the SPA shell.
+        # Missing asset requests should fail loudly instead of returning the SPA shell.
         if path and Path(path).suffix:
             abort(404)
 

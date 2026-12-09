@@ -1,0 +1,14 @@
+{
+  "name": "ak-memorial-qa",
+  "private": true,
+  "type": "module",
+  "description": "Playwright verification scripts for the AK Memorial clinic site.",
+  "scripts": {
+    "qa": "node qa.mjs",
+    "geometry": "node geometry.mjs",
+    "audit": "node audit.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0"
+  }
+}

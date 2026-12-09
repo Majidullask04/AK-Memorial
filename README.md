@@ -1,131 +1,97 @@
 # AK Memorial Homoeopathic Clinic
 
-A modern, highly interactive, and performant web application built for Dr. MD Akhtaruzzaman and AK Memorial Homoeopathic Clinic. This version focuses on stronger 3D depth, richer motion, real local clinic imagery, and a more direct booking flow.
+The clinic website for **Dr. MD Akhtaruzzaman**, Consultant Homoeopath, with chambers in Rejinagar,
+Beldanga and Amtala, Murshidabad (West Bengal).
 
-## 🚀 Technologies Used
+Patients can read the doctor's credentials, understand how a consultation works, find the nearest
+chamber, and prepare a WhatsApp booking request — all from one page that is designed to work on a
+budget Android phone as well as a desktop.
 
-- **Framework**: [React 19](https://react.dev/) building Single Page Application (SPA) with [Vite](https://vitejs.dev/)
-- **Language**: [TypeScript](https://www.typescriptlang.org/) for robust, type-safe code
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **UI Components**: [Radix UI](https://www.radix-ui.com/) (via shadcn/ui integration)
-- **Animations**:
-  - [GSAP (GreenSock)](https://gsap.com/) for complex scroll-triggered animations and timelines
-  - [Framer Motion](https://www.framer.com/motion/) for declarative component-level transitions
-  - Custom CSS 3D Transforms
-- **Smooth Scrolling**: [Lenis](https://lenis.studiofreight.com/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Form Handling**: React Hook Form combined with Zod for validation
+## Stack
 
-## ✨ Key Features
+- React 19 + TypeScript, bundled by Vite 7
+- Tailwind CSS v3 with a locked token set in `src/index.css` and `tailwind.config.js`
+- Radix Accordion (FAQ only) and Lucide icons
+- Flask (`app.py`) serves the built `dist/` folder as a single page
 
-- **Immersive Animations**: Experience parallax drifts, floating elements, dark section wipe reveals, and 3D doctor profile carousels.
-- **Micro-interactions**: Engaging magnetic buttons, 3D tilt cards, custom cursors, and text scramble effects on hover.
-- **Responsive & Performant**: Fully adaptable layout that degrades animations gracefully on mobile devices to preserve battery and performance.
-- **Accessibility Ready**: Built-in support for `prefers-reduced-motion` to ensure a comfortable experience for all users.
+## Design system
 
-## 📂 Project Structure
+| Token | Value | Role |
+| --- | --- | --- |
+| `--canvas` | `#F8F6F1` | page background |
+| `--band` | `#EFECE4` | alternate section surface |
+| `--surface` | `#FFFFFF` | cards |
+| `--hairline` | `#E2DDD3` | 1px borders |
+| `--ink` | `#122320` | headings and body |
+| `--ink-muted` | `#4A5C58` | secondary copy (6.5:1 on canvas) |
+| `--accent` | `#0F5C4D` | buttons, links, active states |
+| `--accent-tint` | `#E6F2EF` | badge and icon fills |
+| `--bronze` | `#9A6B3F` | metadata icons only |
+
+Type: **Cormorant Garamond** for display headings, **Manrope** for body and UI, with
+`tabular-nums` on phone numbers and Registration No. 32853. Fonts are linked from `index.html`
+so there is no render-blocking `@import` in the stylesheet.
+
+## Project structure
 
 ```text
-AK-Memorial-Homoeopathic-Clinic/
-├── app/
-│   ├── src/
-│   │   ├── components/   # Configured UI components (buttons, dialogs) and custom animated components
-│   │   ├── hooks/        # Custom React hooks (e.g., scroll progress, mouse tracking)
-│   │   ├── lib/          # Helper utilities and global animation configurations
-│   │   ├── sections/     # Core page sections (Hero, About, Services, Doctor Profile, FAQ, etc.)
-│   │   ├── App.tsx       # Root layout and component composition
-│   │   ├── main.tsx      # Application entry point and GSAP registration
-│   │   └── index.css     # Global styles and Tailwind imports
-│   ├── public/           # Static image assets and favicons
-│   ├── package.json      # App dependencies and scripts
-│   ├── tailwind.config.js# Tailwind theme and plugin configuration
-│   └── vite.config.ts    # Vite bundler options
-├── TechSpec.md           # Extensive technical documentation and animation planning
-└── README.md             # Project overview (this file)
+AK-Memorial/
+├── index.html              # metadata, OpenGraph, fonts, MedicalClinic + Physician JSON-LD
+├── app.py                  # Flask: serves dist/ and /health
+├── run_local.sh            # venv + npm build + flask, from the repo root
+├── public/images/          # the five verified clinic photographs
+├── src/
+│   ├── components/         # Reveal (IntersectionObserver), MobilePatientBar, ui/accordion
+│   ├── content/siteData.ts # every verified clinic fact in one place
+│   ├── context/            # booking state shared by chamber cards and the form
+│   ├── lib/                # WhatsApp + scroll helpers
+│   ├── sections/           # Hero, DoctorProfile, CarePhilosophy, Services, ConsultationFlow,
+│   │                       # ClinicChambers, FAQ, ContactForm, Footer, Navigation
+│   ├── App.tsx
+│   └── index.css           # tokens, base styles, component classes
+└── qa/                     # Playwright verification scripts
 ```
 
-## 🛠️ Getting Started
+## Local development
 
-### Prerequisites
-
-Ensure you have Node.js installed (v18 or higher recommended).
-
-### Installation & Local Development
-
-1. **Navigate to the application directory**:
-   ```bash
-   cd app
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**:
-   ```bash
-   npm run dev
-   ```
-   The application will deploy locally to `http://localhost:5173`.
-
-### Local Mac Preview With Flask
-
-If you want to serve the built website through Flask on your Mac, use the project root instead of the `app` folder:
-
-1. **Create the virtual environment**:
-   ```bash
-   cd HomeoCare_2.0
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-
-2. **Install Python dependencies**:
-   ```bash
-   python -m pip install --upgrade pip
-   python -m pip install -r requirements.txt
-   ```
-
-3. **Install frontend dependencies and build the site**:
-   ```bash
-   cd app
-   npm install
-   npm run build
-   cd ..
-   ```
-
-4. **Run Flask locally**:
-   ```bash
-   python app.py
-   ```
-   Open `http://127.0.0.1:5000` in your browser.
-
-5. **Shortcut script**:
-   ```bash
-   chmod +x run_local.sh
-   ./run_local.sh
-   ```
-   This script creates `.venv` if needed, installs the Python requirements, installs the frontend packages, builds the frontend, and starts Flask.
-
-### Building for Production
-
-To create an optimized, minified production build:
 ```bash
-cd app
+npm install
+npm run dev        # http://localhost:5173
+npm run lint
 npm run build
-```
-
-To preview your production build locally before deploying:
-```bash
 npm run preview
 ```
 
-## 🎨 Animation System Details
+### Serving through Flask
 
-This project utilizes a multi-layered animation strategy meticulously planned out in `TechSpec.md` to ensure a smooth 60fps experience:
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+npm install && npm run build
+python app.py      # http://127.0.0.1:5000  (health check at /health)
+```
 
-- **GSAP ScrollTrigger**: Manages heavy-lifting scroll animations, ensuring components pin and unpin reliably while scrubbing linked animations.
-- **Framer Motion**: Handles simple state-based animations (like hover/tap variants) intuitively.
-- **CSS Animations**: Powers infinite-looping idle states (like background glows or floating elements) to keep the main JavaScript thread free.
+`run_local.sh` does all of the above in one step.
 
-_To dive deeper into the technical architecture and animation behavior, refer to the `TechSpec.md` file._
-# AK-Memorial
+## Verification
+
+The `qa/` folder holds the checks used to sign off the page. Install Playwright once, start the
+preview server, then run each script:
+
+```bash
+npm install --prefix qa
+npm run build && npm run preview -- --port 4188 &
+
+node qa/qa.mjs        # 4 viewports: layout, overflow, images, FAQ, chamber sync, form, drawer
+node qa/geometry.mjs  # measured boxes: grid balance, section rhythm, portrait framing
+node qa/audit.mjs     # tokens, contrast, reduced motion, a11y surface, copy hygiene
+```
+
+Screenshots from `qa.mjs` are written to `qa/shots/`.
+
+## Content rules
+
+Everything a patient reads comes from `src/content/siteData.ts`: the doctor's qualifications
+(`B.H.M.S. (W.B.U.H.S.)`, `MPH`, `PGT (WBUHS)`), Registration No. `32853`, the NIH internship,
+three chamber locations, both phone lines, email and the Facebook page. Do not add testimonials,
+star ratings, fees or opening hours that are not confirmed by the clinic.

@@ -1,101 +1,138 @@
-import { Facebook, Mail, MapPin, PhoneCall } from 'lucide-react';
+import { Facebook, Mail, MapPin, Phone } from 'lucide-react';
 import { siteData } from '../content/siteData';
+import { scrollToId } from '../lib/clinic';
 
-const footerLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Doctor Profile', href: '#doctor' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contact', href: '#contact' },
+const quickLinks = [
+  { label: 'About the clinic', id: 'about' },
+  { label: 'Treatments', id: 'treatments' },
+  { label: 'Doctor profile', id: 'doctor' },
+  { label: 'Chambers', id: 'chambers' },
+  { label: 'FAQ', id: 'faq' },
+  { label: 'Book a consultation', id: 'contact' },
 ];
 
-const Footer = () => {
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+export default function Footer() {
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 px-4 pb-10 pt-10 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="surface-panel rounded-[36px] p-6 lg:p-8">
-          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-            <div>
-              <p className="section-kicker text-white/58">Footer</p>
-              <h3 className="mt-4 font-serif text-4xl text-white sm:text-5xl">
-                {siteData.brand.clinicName}
-              </h3>
-              <p className="mt-4 max-w-2xl text-base leading-8 text-white/66">
-                Professional site experience created around Dr. MD Akhtaruzzaman’s local clinic identity,
-                real contact details, and premium presentation.
-              </p>
+    <footer className="border-t border-hairline bg-band pb-28 pt-14 md:pb-10">
+      <div className="shell">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.9fr_1fr]">
+          <div>
+            <div className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="display flex h-10 w-10 items-center justify-center rounded-md bg-accent text-[15px] font-semibold text-white"
+              >
+                {siteData.brand.monogram}
+              </span>
+              <span className="flex flex-col leading-tight">
+                <span className="display text-[19px] font-semibold text-ink">{siteData.brand.shortName}</span>
+                <span className="meta text-[11px]">Homoeopathic Clinic</span>
+              </span>
+            </div>
+            <p className="mt-4 max-w-xs text-[14.5px] leading-relaxed text-ink-muted">
+              {siteData.brand.clinicName}. Consultations with {siteData.brand.doctorName},{' '}
+              {siteData.brand.doctorTitle.toLowerCase()}, in Murshidabad, West Bengal.
+            </p>
+            <p className="nums mt-4 text-[13.5px] text-ink-muted">
+              {siteData.credentials.registrationLabel} {siteData.brand.registrationNumber} ·{' '}
+              {siteData.credentials.degrees.join(' · ')}
+            </p>
+          </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                {footerLinks.map((link) => (
+          <nav aria-label="Footer">
+            <h2 className="meta">Navigate</h2>
+            <ul className="mt-3 space-y-2">
+              {quickLinks.map((link) => (
+                <li key={link.id}>
                   <a
-                    key={link.label}
-                    href={link.href}
+                    href={`#${link.id}`}
                     onClick={(event) => {
                       event.preventDefault();
-                      scrollToSection(link.href);
+                      scrollToId(link.id);
                     }}
-                    className="rounded-full border border-white/12 bg-white/6 px-4 py-2 text-sm font-semibold text-white/82 transition-colors hover:bg-white/10"
+                    className="inline-flex min-h-[28px] items-center text-[14.5px] text-ink-muted transition-colors duration-150 hover:text-accent"
                   >
                     {link.label}
                   </a>
-                ))}
-              </div>
-            </div>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <a
-                href={`tel:${siteData.contact.primaryPhoneDigits}`}
-                className="rounded-[28px] border border-white/10 bg-white/5 p-5"
-              >
-                <PhoneCall className="h-5 w-5 text-[#7dd7ff]" />
-                <p className="mt-4 text-xs uppercase tracking-[0.24em] text-white/42">Primary</p>
-                <p className="mt-3 text-sm font-semibold text-white">{siteData.contact.primaryPhone}</p>
-              </a>
-
-              <a
-                href={`mailto:${siteData.contact.email}`}
-                className="rounded-[28px] border border-white/10 bg-white/5 p-5"
-              >
-                <Mail className="h-5 w-5 text-[#65f7c3]" />
-                <p className="mt-4 text-xs uppercase tracking-[0.24em] text-white/42">Email</p>
-                <p className="mt-3 text-sm font-semibold text-white break-all">{siteData.contact.email}</p>
-              </a>
-
-              <a
-                href={siteData.contact.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-[28px] border border-white/10 bg-white/5 p-5"
-              >
-                <Facebook className="h-5 w-5 text-[#a69cff]" />
-                <p className="mt-4 text-xs uppercase tracking-[0.24em] text-white/42">Facebook</p>
-                <p className="mt-3 text-sm font-semibold text-white">Open clinic profile</p>
-              </a>
-
-              <div className="rounded-[28px] border border-white/10 bg-white/5 p-5">
-                <MapPin className="h-5 w-5 text-[#ffd67b]" />
-                <p className="mt-4 text-xs uppercase tracking-[0.24em] text-white/42">Locations</p>
-                <p className="mt-3 text-sm font-semibold text-white">
-                  {siteData.locations.map((item) => item.title).join(' / ')}
-                </p>
-              </div>
-            </div>
+          <div>
+            <h2 className="meta">Chambers</h2>
+            <ul className="mt-3 space-y-2">
+              {siteData.chambers.map((chamber) => (
+                <li key={chamber.title}>
+                  <a
+                    href={chamber.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[28px] items-center gap-2 text-[14.5px] text-ink-muted transition-colors duration-150 hover:text-accent"
+                  >
+                    <MapPin className="h-[15px] w-[15px] shrink-0 text-bronze" strokeWidth={1.6} aria-hidden="true" />
+                    {chamber.address}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="mt-8 border-t border-white/10 pt-6 text-sm text-white/45">
-            © 2026 {siteData.brand.clinicName}. Built for Dr. MD Akhtaruzzaman.
+          <div>
+            <h2 className="meta">Contact</h2>
+            <ul className="mt-3 space-y-2">
+              <li>
+                <a
+                  href={`tel:${siteData.contact.primaryPhoneDigits}`}
+                  className="nums inline-flex min-h-[28px] items-center gap-2 text-[14.5px] font-semibold text-ink transition-colors duration-150 hover:text-accent"
+                >
+                  <Phone className="h-[15px] w-[15px] text-accent" strokeWidth={1.6} aria-hidden="true" />
+                  {siteData.contact.primaryPhone}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`tel:${siteData.contact.secondaryPhoneDigits}`}
+                  className="nums inline-flex min-h-[28px] items-center gap-2 text-[14.5px] text-ink-muted transition-colors duration-150 hover:text-accent"
+                >
+                  <Phone className="h-[15px] w-[15px] text-accent" strokeWidth={1.6} aria-hidden="true" />
+                  {siteData.contact.secondaryPhone}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${siteData.contact.email}`}
+                  className="inline-flex min-h-[28px] items-center gap-2 text-[14.5px] text-ink-muted transition-colors duration-150 hover:text-accent"
+                >
+                  <Mail className="h-[15px] w-[15px] text-accent" strokeWidth={1.6} aria-hidden="true" />
+                  {siteData.contact.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteData.contact.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[28px] items-center gap-2 text-[14.5px] text-ink-muted transition-colors duration-150 hover:text-accent"
+                >
+                  <Facebook className="h-[15px] w-[15px] text-accent" strokeWidth={1.6} aria-hidden="true" />
+                  Facebook page
+                </a>
+              </li>
+            </ul>
           </div>
+        </div>
+
+        <div className="mt-12 flex flex-col gap-2 border-t border-hairline pt-6 text-[13px] text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} {siteData.brand.clinicName}. All rights reserved.</p>
+          <p className="nums">
+            {siteData.brand.doctorName} · {siteData.credentials.registrationLabel}{' '}
+            {siteData.brand.registrationNumber}
+          </p>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

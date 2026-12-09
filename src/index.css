@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+/* Hallmark · v2.0.0 · genre editorial · direction: warm editorial clinical (locked by request) · signature: the doctor's own portrait plate with his registration number set in tabular figures */
+/* Critique: one accent (deep apothecary teal) carries every action, warm bronze appears only in metadata, and the surfaces stay alabaster so the five clinic photographs hold all of the colour. */
 
 @tailwind base;
 @tailwind components;
@@ -6,69 +7,75 @@
 
 @layer base {
   :root {
-    --background: 216 53% 8%;
-    --foreground: 210 40% 98%;
-    --card: 216 48% 11%;
-    --card-foreground: 210 40% 98%;
-    --popover: 216 48% 11%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 196 100% 74%;
-    --primary-foreground: 215 57% 8%;
-    --secondary: 217 31% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 31% 17%;
-    --muted-foreground: 214 18% 72%;
-    --accent: 160 92% 69%;
-    --accent-foreground: 215 57% 8%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214 30% 22%;
-    --input: 214 30% 22%;
-    --ring: 196 100% 74%;
-    --radius: 1.5rem;
-  }
+    /* surfaces */
+    --canvas: #f8f6f1;
+    --band: #efece4;
+    --surface: #ffffff;
+    --hairline: #e2ddd3;
+    --hairline-strong: #d3ccc0;
 
-  * {
-    @apply border-border;
+    /* ink */
+    --ink: #122320;
+    --ink-muted: #4a5c58;
+
+    /* accents */
+    --accent: #0f5c4d;
+    --accent-hover: #0b463b;
+    --accent-tint: #e6f2ef;
+    --bronze: #9a6b3f;
+
+    /* type */
+    --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+    --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+
+    /* radius scale */
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 14px;
+    --r-xl: 20px;
+
+    /* motion */
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    min-height: 100vh;
-    background:
-      radial-gradient(circle at top left, rgba(125, 215, 255, 0.12), transparent 24%),
-      radial-gradient(circle at top right, rgba(101, 247, 195, 0.08), transparent 22%),
-      radial-gradient(circle at 20% 80%, rgba(166, 156, 255, 0.08), transparent 28%),
-      #040b14;
-    color: #f4f8ff;
-    font-family: 'Manrope', sans-serif;
+    overflow-x: clip;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    font-weight: 400;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-    background-size: 118px 118px;
-    mask-image: radial-gradient(circle at center, black, transparent 82%);
-    opacity: 0.22;
   }
 
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
-    font-family: 'Cormorant Garamond', serif;
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    color: var(--ink);
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  p {
+    overflow-wrap: break-word;
+  }
+
+  /* Sticky chrome is 72px tall; anchors clear it. */
+  [id] {
+    scroll-margin-top: 88px;
   }
 
   a,
@@ -79,125 +86,174 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--r-sm);
+  }
+
   ::selection {
-    background: rgba(125, 215, 255, 0.32);
-    color: white;
+    background: var(--accent-tint);
+    color: var(--accent-hover);
+  }
+
+  ::placeholder {
+    color: #66766f;
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .shell {
+      padding-inline: 32px;
+    }
+  }
+
+  .display {
+    font-family: var(--font-display);
+  }
+
+  .nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  /* quiet metadata label: body face, one step down, sentence case, untracked */
+  .meta {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    letter-spacing: 0;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: var(--r-md);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+    transition:
+      background-color 0.18s var(--ease),
+      border-color 0.18s var(--ease),
+      color 0.18s var(--ease),
+      transform 0.18s var(--ease);
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    border: 1px solid var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--hairline-strong);
+  }
+
+  .btn-secondary:hover {
+    background: var(--surface);
+    border-color: var(--ink-muted);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--r-md);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    transition:
+      border-color 0.16s var(--ease),
+      box-shadow 0.16s var(--ease);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(15, 92, 77, 0.14);
+  }
+
+  .field-invalid {
+    border-color: #a3342b;
+  }
+
+  .field-invalid:focus {
+    border-color: #a3342b;
+    box-shadow: 0 0 0 3px rgba(163, 52, 43, 0.14);
   }
 }
 
 @layer utilities {
-  .font-serif {
-    font-family: 'Cormorant Garamond', serif;
-  }
-
-  .font-sans {
-    font-family: 'Manrope', sans-serif;
-  }
-
-  .surface-panel {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background:
-      linear-gradient(180deg, rgba(11, 21, 38, 0.92), rgba(7, 14, 27, 0.96)),
-      rgba(255, 255, 255, 0.03);
-    box-shadow:
-      0 24px 80px rgba(0, 0, 0, 0.28),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(20px);
-  }
-
-  .surface-panel::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(120deg, rgba(125, 215, 255, 0.12), transparent 30%, transparent 70%, rgba(101, 247, 195, 0.12));
-    opacity: 0.85;
-  }
-
-  .depth-card {
-    transform-style: preserve-3d;
+  /* Reveal: hidden state is applied only when scripting is live, so content
+     is always readable with JS disabled. */
+  .js-reveal [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
     transition:
-      transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-color 320ms ease;
+      opacity 0.45s var(--ease),
+      transform 0.45s var(--ease);
+    will-change: opacity, transform;
   }
 
-  .depth-card:hover {
-    transform: translateY(-10px) rotateX(7deg) rotateY(-7deg);
-    border-color: rgba(125, 215, 255, 0.22);
-    box-shadow:
-      0 30px 100px rgba(0, 0, 0, 0.4),
-      0 0 0 1px rgba(125, 215, 255, 0.16);
+  .js-reveal [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
   }
 
-  .depth-content {
-    position: relative;
-    z-index: 1;
-    transform: translateZ(26px);
-  }
-
-  .gradient-text {
-    background: linear-gradient(135deg, #ffffff 0%, #7dd7ff 45%, #65f7c3 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .section-kicker {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-  }
-
-  .orb {
-    border-radius: 9999px;
-    filter: blur(18px);
-    animation: drift 13s ease-in-out infinite;
-  }
-
-  .perspective-stage {
-    perspective: 1700px;
-  }
-
-  @keyframes drift {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0) scale(1);
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
     }
-    50% {
-      transform: translate3d(0, -22px, 0) scale(1.03);
+
+    .js-reveal [data-reveal],
+    .js-reveal [data-reveal].is-visible {
+      opacity: 1;
+      transform: none;
+      transition: none;
     }
-  }
-}
 
-::-webkit-scrollbar {
-  width: 9px;
-}
-
-::-webkit-scrollbar-track {
-  background: #07101b;
-}
-
-::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: linear-gradient(180deg, #7dd7ff, #65f7c3);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #9ae2ff, #7afed0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

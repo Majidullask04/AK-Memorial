@@ -6,35 +6,27 @@ import {
 } from '@/components/ui/accordion';
 import { siteData } from '../content/siteData';
 
-const FAQ = () => {
+export default function FAQ() {
   return (
-    <section id="faq" className="relative px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16">
+    <section id="faq" className="border-t border-hairline bg-band py-20 lg:py-24">
+      <div className="shell grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
         <div>
-          <p className="section-kicker text-white/60">Common Questions</p>
-          <h2 className="mt-4 font-serif text-4xl leading-tight text-white sm:text-5xl lg:text-6xl">
-            Clear answers for <span className="gradient-text">first-time visitors.</span>
+          <p className="meta">Patient questions</p>
+          <h2 className="mt-3 text-[32px] font-semibold leading-[1.1] sm:text-[40px]">
+            Before you visit
           </h2>
-          <p className="mt-6 max-w-xl text-base leading-8 text-white/66">
-            The FAQ now aligns with the actual doctor profile, clinic identity, and verified contact
-            details taken from your local files.
+          <p className="mt-4 max-w-sm text-[16px] leading-relaxed text-ink-muted">
+            The answers below cover booking, chamber locations, credentials and what a first visit involves.
+            If something is still unclear, the clinic phone lines are the quickest route.
           </p>
         </div>
 
-        <div className="surface-panel rounded-[34px] p-4 sm:p-6">
+        <div className="card px-5 sm:px-7">
           <Accordion type="single" collapsible className="w-full">
             {siteData.faqs.map((faq, index) => (
-              <AccordionItem
-                key={faq.question}
-                value={`item-${index}`}
-                className="border-b border-white/10 px-2"
-              >
-                <AccordionTrigger className="text-left text-base font-semibold text-white hover:no-underline">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="pb-5 text-sm leading-7 text-white/62">
-                  {faq.answer}
-                </AccordionContent>
+              <AccordionItem key={faq.question} value={`faq-${index}`}>
+                <AccordionTrigger>{faq.question}</AccordionTrigger>
+                <AccordionContent>{faq.answer}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
@@ -42,6 +34,4 @@ const FAQ = () => {
       </div>
     </section>
   );
-};
-
-export default FAQ;
+}

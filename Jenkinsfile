@@ -2,16 +2,25 @@ pipeline {
     agent any
 
     stages {
-        stage('Build') {
+        stage('Install') {
             steps {
-                echo 'Building AK Memorial Homoeopathic Clinic...'
-                // This will now find the package.json you just created
-                sh 'npm install'
+                echo 'Installing frontend dependencies...'
+                sh 'npm ci'
             }
         }
-        stage('Test') {
+        stage('Lint') {
             steps {
-                echo 'Running tests...'
+                sh 'npm run lint'
+            }
+        }
+        stage('Build') {
+            steps {
+                sh 'npm run build'
+            }
+        }
+        stage('Serve check') {
+            steps {
+                sh 'python3 -m py_compile app.py'
             }
         }
     }

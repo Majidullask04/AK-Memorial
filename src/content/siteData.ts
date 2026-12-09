@@ -2,23 +2,27 @@ export const siteData = {
   brand: {
     clinicName: 'AK Memorial Homoeopathic Clinic',
     shortName: 'AK Memorial',
+    monogram: 'AK',
     doctorName: 'Dr. MD Akhtaruzzaman',
     doctorTitle: 'Consultant Homoeopath',
-    headline: 'Thoughtful homoeopathic care for chronic and acute health concerns.',
-    subheadline:
-      'Built for Dr. MD Akhtaruzzaman, this experience brings together a calmer clinic presence, stronger motion, and direct ways for patients to connect from anywhere in Murshidabad.',
-    specialism: 'Specialist in chronic and acute diseases',
+    specialism: 'Chronic and acute disease care',
+    registrationNumber: '32853',
   },
-  credentials: [
-    'B.H.M.S. (W.B.U.H.S.)',
-    'MPH',
-    'PGT (WBUHS)',
-    'Consultant Homoeopath',
-  ],
-  professionalHighlights: [
-    'Former Intern Doctor, National Institute of Homoeopathy (Salt Lake Homoeopathy Hospital), Govt. of India',
-    'Registration No. 32853',
-    'Case-focused consultations designed around the patient’s full symptom picture',
+  hero: {
+    headline: 'Individualized homoeopathic care for chronic and acute health concerns',
+    intro:
+      'Dr. MD Akhtaruzzaman consults in Murshidabad, where each case is taken in full and followed closely over time.',
+  },
+  credentials: {
+    degrees: ['B.H.M.S. (W.B.U.H.S.)', 'MPH', 'PGT (WBUHS)'],
+    registrationLabel: 'Reg. No.',
+    training:
+      'Former Intern Doctor, National Institute of Homoeopathy (Salt Lake Homoeopathy Hospital), Govt. of India',
+  },
+  trustStrip: [
+    { label: 'Three chambers in Murshidabad' },
+    { label: 'Former intern, NIH, Govt. of India' },
+    { label: 'Chronic and acute care' },
   ],
   contact: {
     primaryPhone: '+91 96413 27059',
@@ -28,157 +32,173 @@ export const siteData = {
     email: 'akhtarbhms@gmail.com',
     facebook: 'https://www.facebook.com/share/187emUPauQ/',
   },
-  locations: [
+  chambers: [
     {
+      name: 'Rejinagar',
       title: 'Rejinagar Chamber',
       address: 'Rejinagar, Murshidabad',
+      district: 'Murshidabad, West Bengal',
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Rejinagar%2C%20Murshidabad',
+      note: 'Consultation chamber for patients travelling in from Rejinagar and the surrounding blocks.',
     },
     {
+      name: 'Beldanga',
       title: 'Beldanga Chamber',
       address: 'Beldanga, Murshidabad',
+      district: 'Murshidabad, West Bengal',
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Beldanga%2C%20Murshidabad',
+      note: 'Chamber for Beldanga town and the villages around it.',
     },
     {
+      name: 'Amtala',
       title: 'Amtala Chamber',
       address: 'Amtala, Murshidabad',
+      district: 'Murshidabad, West Bengal',
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Amtala%2C%20Murshidabad',
+      note: 'Chamber for families in and around Amtala, including review visits.',
     },
   ],
-  heroStats: [
-    { value: '3', label: 'Murshidabad chamber points' },
-    { value: '2', label: 'Direct booking phone lines' },
-    { value: 'Chronic + Acute', label: 'Core treatment focus' },
+  doctor: {
+    heading: 'A homoeopathic practice built around the individual case',
+    biography: [
+      'Dr. MD Akhtaruzzaman is a Consultant Homoeopath practising in Murshidabad, West Bengal. He holds B.H.M.S. from the West Bengal University of Health Sciences, an MPH, and a PGT from the same university, and is registered as a homoeopathic practitioner under Registration No. 32853.',
+      'He completed his internship at the National Institute of Homoeopathy, Salt Lake Homoeopathy Hospital, under the Government of India. That training shaped the way he takes a case today: history first, symptoms in the patient own words, and a prescription that is reviewed at every visit.',
+      'His chambers in Rejinagar, Beldanga and Amtala serve patients with long-standing complaints as well as acute conditions.',
+    ],
+    ledger: [
+      { label: 'Qualification', value: 'B.H.M.S. (W.B.U.H.S.) · MPH · PGT (WBUHS)' },
+      { label: 'Registration', value: 'No. 32853' },
+      { label: 'Institutional training', value: 'National Institute of Homoeopathy, Salt Lake, Govt. of India' },
+      { label: 'Consulting in', value: 'Rejinagar, Beldanga and Amtala, Murshidabad' },
+    ],
+  },
+  standards: [
+    {
+      title: 'Individualized case-taking',
+      description:
+        'A first consultation is unhurried. Symptoms, sleep, appetite, stress, past illness and family history are all part of the picture that decides the remedy.',
+    },
+    {
+      title: 'Medicines dispensed at the chamber',
+      description:
+        'Remedies are prepared and dispensed at the clinic dispensary, so patients leave with the medicine, its potency and clear instructions in hand.',
+    },
+    {
+      title: 'Follow-up continuity',
+      description:
+        'Treatment is reviewed rather than restarted. Each follow-up compares how symptoms have moved since the last visit before the next dose is decided.',
+    },
+    {
+      title: 'Direct access to the doctor',
+      description:
+        'Appointments are taken directly on the clinic phone lines and on WhatsApp. There is no call centre between the patient and the chamber.',
+    },
   ],
   services: [
     {
-      title: 'Detailed First Consultation',
+      title: 'Detailed first consultation',
       description:
-        'Long-form case taking that looks at symptoms, routine, triggers, past history, and the pace of change you have experienced over time.',
-      tag: 'Deep diagnosis flow',
+        'A full case-taking visit covering your main complaint, its timeline, your routine, past treatment and anything else that has changed your health.',
+      icon: 'clipboard',
     },
     {
-      title: 'Chronic Care Planning',
+      title: 'Chronic disease management',
       description:
-        'Support for long-standing conditions through structured follow-ups, progress tracking, and remedy planning that evolves with the patient.',
-      tag: 'For long-history cases',
+        'Long-term care for recurring or persistent conditions, planned across regular follow-ups instead of a single prescription.',
+      icon: 'activity',
     },
     {
-      title: 'Acute Symptom Visits',
+      title: 'Acute symptom care',
       description:
-        'Responsive consultations for sudden discomfort, short-term symptoms, and episodes where faster guidance and medicine planning matter.',
-      tag: 'Rapid consultation path',
+        'Consultation for sudden complaints such as fever, cough, throat pain or digestive upset that need attention sooner than a routine visit.',
+      icon: 'thermometer',
     },
     {
-      title: 'Family Consultation Support',
+      title: 'Family and paediatric care',
       description:
-        'Approachable homoeopathic care for adults, elders, and younger family members with a calm clinic experience and practical communication.',
-      tag: 'Whole-family friendly',
+        'Homoeopathic consultation for children, adults and older family members, with dosages and instructions explained to whoever provides the care at home.',
+      icon: 'users',
     },
     {
-      title: 'Remedy and Dose Review',
+      title: 'Remedy and dose review',
       description:
-        'Prescription refinement built around patient response, tolerance, symptom shifts, and the timing of improvement after each visit.',
-      tag: 'Precision follow-up',
+        'A review visit for patients already under treatment, to check how the remedy is acting and adjust potency or repetition where needed.',
+      icon: 'refresh',
     },
     {
-      title: 'Lifestyle and Routine Guidance',
+      title: 'Lifestyle and routine guidance',
       description:
-        'Visit summaries that help patients understand how day-to-day habits, timing, and follow-up discipline support the overall treatment plan.',
-      tag: 'Better daily adherence',
+        'Practical advice on sleep, diet and daily routine that supports the treatment plan, written down so it is easy to follow at home.',
+      icon: 'leaf',
     },
   ],
-  treatmentFlow: [
+  flow: [
     {
       step: '01',
-      title: 'Listen to the full case',
+      title: 'Case taking',
       description:
-        'Every appointment starts with a focused conversation so symptoms, history, and pattern changes are understood before planning treatment.',
+        'Your first visit begins with a conversation about the complaint and everything around it: when it started, what makes it better or worse, and how it affects your days.',
     },
     {
       step: '02',
-      title: 'Shape a clear prescription',
+      title: 'Individualized prescription',
       description:
-        'Medicines and guidance are set against the patient’s current condition instead of using a one-size-fits-all script.',
+        'The remedy, potency and repetition are chosen for your case, dispensed at the chamber, and explained along with what to expect and what to avoid.',
     },
     {
       step: '03',
-      title: 'Track the response carefully',
+      title: 'Structured follow-up',
       description:
-        'Follow-up visits are used to review symptom movement, improve precision, and decide the next best step with more confidence.',
-    },
-  ],
-  trustSignals: [
-    'Built around real local clinic photos and verified contact data',
-    'Fast WhatsApp booking path for mobile-first patients',
-    'Professional, premium presentation designed to feel modern and credible',
-    'Multiple chamber locations presented clearly for easier patient access',
-  ],
-  insightCards: [
-    {
-      title: 'Real clinic environment',
-      text: 'The site now shows the doctor’s actual chamber, desk, and consultation spaces so visitors feel a stronger sense of trust before they arrive.',
-    },
-    {
-      title: 'Direct social connection',
-      text: 'Facebook and mobile contact details are placed closer to the key CTAs so patients can move from interest to action without extra searching.',
-    },
-    {
-      title: 'Professional identity',
-      text: 'Qualifications, registration number, and prior training are surfaced more clearly to strengthen credibility at first glance.',
-    },
-    {
-      title: 'More visual depth',
-      text: 'Panels, hover states, glow layers, and motion cues make the site feel more premium without losing readability or speed.',
+        'Follow-up visits compare the change honestly. If the response is partial, the plan is adjusted rather than repeated without reason.',
     },
   ],
   faqs: [
     {
-      question: 'How can I book an appointment with Dr. MD Akhtaruzzaman?',
+      question: 'How do I book an appointment?',
       answer:
-        'The quickest way is to call directly or send a booking request through WhatsApp. The site also shows all chamber locations so patients can choose the most convenient point.',
+        'Call or send a WhatsApp message to +91 96413 27059 with your name, the chamber you prefer and a short note about the complaint. You can also fill the booking form on this page, which prepares the same WhatsApp message for you. A second line, +91 89261 58956, is also available.',
     },
     {
-      question: 'What kind of cases does the clinic focus on?',
+      question: 'Does the clinic treat both chronic and acute conditions?',
       answer:
-        'According to the local clinic material, AK Memorial Homoeopathic Clinic focuses on both chronic and acute diseases, with consultations shaped around the patient’s symptom history and response over time.',
+        'Yes. Dr. Akhtaruzzaman consults for chronic complaints that have lasted months or years as well as acute conditions that need attention within a few days. Chronic cases are planned around regular follow-ups; acute cases are usually seen once and reviewed shortly after.',
     },
     {
-      question: 'Where can I visit the clinic?',
+      question: 'Which chamber should I visit?',
       answer:
-        'The local signboard lists chamber availability in Rejinagar, Beldanga, and Amtala in Murshidabad. Each location is highlighted on this website for faster access.',
+        'The clinic runs three chambers in Murshidabad: Rejinagar, Beldanga and Amtala. Choose the one closest to you and confirm the visit on the phone before travelling, so you reach the chamber while the doctor is consulting.',
     },
     {
-      question: 'What credentials are shown for the doctor?',
+      question: 'What are the doctor qualifications and registration?',
       answer:
-        'The local prescription pad and clinic signboard identify Dr. MD Akhtaruzzaman with B.H.M.S. (W.B.U.H.S.), MPH, PGT (WBUHS), and registration number 32853.',
+        'Dr. MD Akhtaruzzaman holds B.H.M.S. from the West Bengal University of Health Sciences, an MPH and a PGT from the same university. He is registered under Registration No. 32853 and completed his internship at the National Institute of Homoeopathy, Salt Lake Homoeopathy Hospital, Govt. of India.',
     },
     {
-      question: 'Can I contact the clinic online before visiting?',
+      question: 'What should I bring to a first consultation?',
       answer:
-        'Yes. Patients can reach the clinic through mobile contact, WhatsApp, email, and the Facebook page linked throughout the website.',
+        'Bring any previous prescriptions, recent test reports and a list of the medicines or supplements you currently take. It also helps to note when the complaint started and how it has changed, so the case history is accurate from the first visit.',
     },
     {
-      question: 'What makes this clinic website different now?',
+      question: 'How does follow-up work?',
       answer:
-        'It has been rebuilt around the doctor’s actual branding, real local photos, stronger motion, and clearer booking paths to create a more professional and engaging patient experience.',
+        'The doctor suggests the next follow-up interval at the end of each visit. Follow-ups are usually shorter than the first consultation: symptoms are reviewed, the response is compared with the previous visit, and the prescription is continued or adjusted.',
     },
   ],
   gallery: [
     {
-      title: 'Clinic pharmacy zone',
-      description: 'Medicine shelves and consultation-ready counter inside the chamber.',
+      title: 'Clinic entrance',
+      description: 'The AK Memorial signboard at the chamber entrance.',
+      image: '/images/clinic_brand.jpg',
+    },
+    {
+      title: 'Dispensary',
+      description: 'Homoeopathic remedies stocked at the clinic dispensary.',
       image: '/images/clinic_pharmacy.jpg',
     },
     {
       title: 'Consultation desk',
-      description: 'A grounded patient-facing space designed for calm and focused conversation.',
+      description: 'The desk where case notes are recorded and prescriptions dispensed.',
       image: '/images/clinic_desk.jpg',
-    },
-    {
-      title: 'Doctor consultation room',
-      description: 'The working chamber where patients meet Dr. Akhtaruzzaman directly.',
-      image: '/images/clinic_room.jpg',
     },
   ],
 } as const;
